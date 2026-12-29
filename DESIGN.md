@@ -12,12 +12,14 @@ Use Manrope for display and body copy and Geist Mono for section numbers and lab
 
 Keep the page within a centered 1392px maximum width. On narrow screens, place the sculpture below the headline and actions. Stack the gallery vertically on phones. Preserve keyboard focus and native disclosure controls. All content must remain visible without motion.
 
-Northline, Forma and Pulse are illustrative concept projects. Label each explicitly and omit invented endorsements. Keep the email address visible beside the inquiry form. The form opens a draft in the visitor’s email client. Never claim that the message was sent.
+Northline, Forma and Pulse are illustrative concept projects. Label each explicitly and omit invented endorsements. Keep the email address visible beside the inquiry form. Both forms use Cloudflare Turnstile and the same server-side Zoho Mail submission route. Only confirm submission after SMTP accepts the inquiry. Keep the visitor’s input on failure and offer a direct email link.
 
 ## Inner pages
 
-Keep the header, footer and route transitions shared. Work, Services, Studio and Playground are the primary destinations. Keep the home section IDs for direct links. Use a single descriptive H1 and a short introduction per page. Each service pairs a distinct line illustration with practical deliverables and a relevant concept demo.
+Keep the header, footer and route transitions shared. Work, Services, Solutions, Studio and Playground are the primary destinations. Keep the home section IDs for direct links. Use a single descriptive H1 and a short introduction per page. Each service pairs a distinct line illustration with practical deliverables and a relevant concept demo.
 
-Keep Playground experiments operable with a keyboard and touch. Let visitors close expanded studies with Escape. The project wizard offers optional budget and timeline estimates and a copyable email draft. The service query parameter only preselects a project type.
+Solutions pages describe possible industry workflows and test questions. Link to a labeled concept and the relevant services. Keep examples separate from client claims.
+
+Keep Playground experiments operable with a keyboard and touch. Let visitors close expanded studies with Escape. The project wizard offers optional budget and timeline estimates and a copyable fallback if online submission fails. The service query parameter only preselects a project type.
 
 See [content publishing](content/README.md) for the separate review and release flow for articles and policies.

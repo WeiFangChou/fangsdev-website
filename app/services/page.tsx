@@ -24,7 +24,10 @@ export default function Services() {
         ))}
       </div>
       <section className="shell split section-space">
-        <h2 className="kicker">Getting started</h2>
+        <div>
+          <h2 className="kicker">Getting started</h2>
+          <Link className="text-link more" href="/solutions">Browse solutions by industry ↗</Link>
+        </div>
         <div><p className={styles.statement}>Unsure where to start? Tell us what your users need to do.</p>
           <Link className="pill more" href="/contact">Start a project ↗</Link>
         </div>

@@ -1,10 +1,14 @@
 # Privacy Policy
 
-Fangs Dev LLC uses the information you send by email to understand your project and respond to your inquiry.
+Fangs Dev LLC uses the information you provide to understand your project and respond to your inquiry.
 
 ## Project inquiries
 
-The forms on this site prepare a draft in your email application. You decide whether to send it. The draft may include your name, email address, company, project type, estimated budget, schedule and project description. Please leave out passwords, access tokens and confidential customer information.
+When you submit a project inquiry, our server sends your information to our inbox through Zoho Mail. Your inquiry may include your name, email address, company, project type, estimated budget, schedule and project description. Please leave out passwords, access tokens and confidential customer information.
+
+## Spam prevention
+
+We use Cloudflare Turnstile to check form submissions. Your browser connects to Cloudflare for verification, and our server checks the resulting token with Cloudflare before sending the inquiry.
 
 ## Questions
 

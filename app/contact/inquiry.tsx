@@ -2,6 +2,8 @@
 
 import { useSearchParams } from "next/navigation";
 import { type FormEvent, useRef, useState } from "react";
+import { budgets, inbox, inquiryText, limits, projectTypes, timelines } from "./fields";
+import { useDelivery } from "./use-delivery";
 import styles from "./inquiry.module.css";
 
 const services = new Map([
@@ -15,33 +17,35 @@ const steps = [
   {
     title: "What would you like to build?",
     field: "projectType",
-    options: ["Website", "Web platform", "Mobile app", "Website + app", "UI/UX design", "Backend systems", "Something else"],
+    options: projectTypes,
   },
   {
     title: "What’s your budget in USD?",
     field: "budget",
-    options: ["Under $5,000", "$5,000 – $15,000", "$15,000 – $50,000", "$50,000+", "Not sure yet"],
+    options: budgets,
   },
   {
     title: "When would you like to launch?",
     field: "timeline",
-    options: ["Within a month", "1 – 3 months", "3 – 6 months", "6+ months", "Not sure yet"],
+    options: timelines,
   },
   { title: "Tell us about your project." },
   { title: "How can we reach you?" },
 ] as const;
 
-export default function Inquiry({ address }: { address: string }) {
+export default function Inquiry() {
   const service = useSearchParams().get("service") ?? "";
-  return <ProjectForm key={service} address={address} initialType={services.get(service) ?? ""} />;
+  return <ProjectForm key={service} initialType={services.get(service) ?? ""} />;
 }
 
-function ProjectForm({ address, initialType }: { address: string; initialType: string }) {
+function ProjectForm({ initialType }: { initialType: string }) {
+  const delivery = useDelivery("light");
   const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState({
+  const initialAnswers = {
     projectType: initialType, budget: "", timeline: "", message: "", name: "", email: "", company: "",
-  });
-  const [draft, setDraft] = useState("");
+  };
+  const [answers, setAnswers] = useState(initialAnswers);
+  const draft = `To: ${inbox}\n\n${inquiryText(answers)}`;
   const [copyStatus, setCopyStatus] = useState("");
   const draftField = useRef<HTMLTextAreaElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -49,7 +53,7 @@ function ProjectForm({ address, initialType }: { address: string; initialType: s
   const last = index === steps.length - 1;
 
   function changeStep(next: number) {
-    setDraft("");
+    delivery.reset();
     setCopyStatus("");
     setIndex(next);
     requestAnimationFrame(() => {
@@ -65,16 +69,7 @@ function ProjectForm({ address, initialType }: { address: string; initialType: s
       return;
     }
 
-    const { projectType, budget, timeline, message, name, email, company } = answers;
-    const subject = `[Fangs Dev Project Inquiry] ${projectType} — ${name.trim()}`;
-    const body = [
-      `Name: ${name.trim()}`, `Email: ${email}`, `Company: ${company.trim() || "Not provided"}`,
-      "", `Project type: ${projectType}`, `Estimated budget (USD): ${budget}`,
-      `Target launch: ${timeline}`, "", "Project details:", message.trim(),
-    ].join("\n").replace(/\n/g, "\r\n");
-    setDraft(`To: ${address}\nSubject: ${subject}\n\n${body}`);
-    setCopyStatus("");
-    window.location.href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    void delivery.send(answers);
   }
 
   async function copyDraft() {
@@ -88,14 +83,25 @@ function ProjectForm({ address, initialType }: { address: string; initialType: s
     }
   }
 
+  if (delivery.sent) {
+    return (
+      <div className="contact-success" role="status">
+        <h2>Thank you for your inquiry.</h2>
+        <p>Your message has been submitted.</p>
+        <button type="button" onClick={() => { setAnswers(initialAnswers); changeStep(0); }}>Start another inquiry ↗</button>
+      </div>
+    );
+  }
+
   return (
-    <form className={styles.form} onSubmit={submit}>
+    <form className={styles.form} method="post" action="/api/contact" onSubmit={submit}
+      onChange={() => setCopyStatus("")} aria-busy={delivery.pending}>
       <div className={styles.progress}>
         <p className="kicker">Step 0{index + 1} / 05</p>
         {steps.map(({title}, i) => <i key={title} aria-hidden="true" data-active={i <= index} />)}
       </div>
       <h2 ref={heading} id="question" tabIndex={-1}>{current.title}</h2>
-      <fieldset key={index} aria-labelledby="question" className={styles.fields}>
+      <fieldset disabled={delivery.pending} key={index} aria-labelledby="question" className={styles.fields}>
         {"options" in current ? current.options.map(option => (
           <label key={option} className={styles.choice}>
             <input type="radio" name={current.field} value={option} required
@@ -107,21 +113,21 @@ function ProjectForm({ address, initialType }: { address: string; initialType: s
         )) : last ? (
           <>
             <label>Your name
-              <input name="name" autoComplete="name" required pattern=".*\S.*" value={answers.name}
-                onChange={e => { setDraft(""); setAnswers({ ...answers, name: e.target.value }); }} />
+              <input name="name" maxLength={limits.name} autoComplete="name" required pattern=".*\S.*" value={answers.name}
+                onChange={e => { setAnswers({ ...answers, name: e.target.value }); }} />
             </label>
             <label>Email address
-              <input name="email" type="email" autoComplete="email" required value={answers.email}
-                onChange={e => { setDraft(""); setAnswers({ ...answers, email: e.target.value }); }} />
+              <input name="email" maxLength={limits.email} type="email" autoComplete="email" required value={answers.email}
+                onChange={e => { setAnswers({ ...answers, email: e.target.value }); }} />
             </label>
             <label>Company (optional)
-              <input name="company" autoComplete="organization" value={answers.company}
-                onChange={e => { setDraft(""); setAnswers({ ...answers, company: e.target.value }); }} />
+              <input name="company" maxLength={limits.company} autoComplete="organization" value={answers.company}
+                onChange={e => { setAnswers({ ...answers, company: e.target.value }); }} />
             </label>
           </>
         ) : (
           <label>Project details
-            <textarea name="message" value={answers.message} rows={6} required
+            <textarea name="message" maxLength={limits.message} value={answers.message} rows={6} required
               placeholder="Who will use it? What should they be able to do?"
               onChange={e => {
                 const message = e.target.value;
@@ -131,15 +137,16 @@ function ProjectForm({ address, initialType }: { address: string; initialType: s
           </label>
         )}
       </fieldset>
+      {last && delivery.verification}
       <div className={styles.actions}>
-        {index > 0 && <button type="button" onClick={() => changeStep(index - 1)}>Back</button>}
-        <button type="submit" className="pill">
-          {last ? "Create email" : "Continue"} <span aria-hidden="true">{last ? "↗" : "→"}</span>
+        {index > 0 && <button type="button" disabled={delivery.pending} onClick={() => changeStep(index - 1)}>Back</button>}
+        <button type="submit" disabled={last && delivery.disabled} className="pill">
+          {last ? "Send inquiry" : "Continue"} <span aria-hidden="true">{last ? "↗" : "→"}</span>
         </button>
       </div>
-      {draft && (
+      {last && delivery.showFallback && (
         <div className={styles.fallback}>
-          <p role="status">Send the draft in your email app. If it didn’t open, copy the draft below.</p>
+          <p role="status">Copy your project details to send them from your email app.</p>
           <textarea aria-label="Email draft" readOnly ref={draftField} value={draft} rows={5} />
           <button type="button" onClick={copyDraft}>Copy draft</button>
           <p role="status">{copyStatus}</p>

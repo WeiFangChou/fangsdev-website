@@ -29,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <nav aria-label="Footer">
                 <Link href="/work">Work</Link>
                 <Link href="/services">Services</Link>
+                <Link href="/solutions">Solutions</Link>
                 <Link href="/studio">Studio</Link>
                 <Link href="/playground">Playground</Link>
                 <Link href="/contact">Contact</Link>

@@ -144,3 +144,5 @@
 @media (forced-colors: active) {
   .choice input { appearance: auto; }
 }
+
+.form :global(.contact-verification) { margin-top: 24px; }

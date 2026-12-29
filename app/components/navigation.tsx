@@ -62,6 +62,7 @@ export default function Navigation({ services }: { services: ServiceLink[] }) {
             <summary className={path.startsWith("/services") ? "selected" : undefined}>Services <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg></summary>
             <div>{link("/services", "All services")}{options}</div>
           </details>
+          {link("/solutions", "Solutions")}
           {link("/studio", "Studio")}
           {link("/playground", "Playground")}
         </div>
@@ -74,6 +75,7 @@ export default function Navigation({ services }: { services: ServiceLink[] }) {
             {link("/work", "Work")}
             {link("/services", "Services")}
             <section aria-label="Service pages">{options}</section>
+            {link("/solutions", "Solutions")}
             {link("/studio", "Studio")}
             {link("/playground", "Playground")}
             {link("/contact", "Contact")}
