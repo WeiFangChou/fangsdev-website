@@ -1,7 +1,8 @@
+import StructuredData from "@/app/components/structured-data";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "../../site";
-import { services } from "../../services/catalog";
+import { servicePages } from "../../services/catalog";
 import { projects } from "../../work/projects";
 import { ProjectCard } from "../../components/work";
 import { industries } from "../industries";
@@ -18,9 +19,12 @@ function lookup(slug: string) {
   return industries.find(industry => industry.slug === slug) ?? notFound();
 }
 
+function industryMetadata({ slug, seoTitle, summary }: (typeof industries)[number]) {
+  return pageMetadata(`/solutions/${slug}`, seoTitle, summary);
+}
+
 export async function generateMetadata({ params }: Props) {
-  const { slug, name, summary } = lookup((await params).slug);
-  return pageMetadata(`/solutions/${slug}`, `${name} solutions`, summary);
+  return industryMetadata(lookup((await params).slug));
 }
 
 export default async function IndustryPage({ params }: Props) {
@@ -28,6 +32,7 @@ export default async function IndustryPage({ params }: Props) {
   const project = projects.find(p => p.slug === industry.project)!;
   return (
     <>
+      <StructuredData metadata={industryMetadata(industry)} label={industry.name} />
       <section className={`shell page-intro ${styles.hero}`}>
         <div>
           <Link className="kicker" href="/solutions">← All solutions</Link>
@@ -55,7 +60,7 @@ export default async function IndustryPage({ params }: Props) {
                 <h3 className="kicker">What to test</h3>
                 <p>{check}</p>
                 <Link href={`/services/${service}`} className="text-link">
-                  {services.find(item => item.slug === service)!.name} ↗
+                  {servicePages.find(item => item.slug === service)!.name} ↗
                 </Link>
               </div>
             </details>

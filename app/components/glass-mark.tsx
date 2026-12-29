@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { Vector2 } from "three";
 import { type RefObject, useEffect, useRef } from "react";
 
@@ -85,7 +86,7 @@ type Rotation = { x: number; y: number };
 function mount(
   canvas: HTMLCanvasElement,
   backdrop: HTMLDivElement,
-  THREE: typeof import("three"),
+  THREE: typeof import("./glass-engine"),
   rotation: RefObject<Rotation | undefined>,
 ) {
   const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
@@ -197,23 +198,41 @@ export default function GlassMark({ rotation }: { rotation?: Rotation }) {
     const media = matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
     let dispose: (() => void) | undefined;
     let active = true;
-    const update = async () => {
-      dispose?.();
-      dispose = undefined;
-      if (!media.matches) return;
+    const load = async () => {
       try {
-        const THREE = await import("three");
-        if (active && media.matches && ref.current && still.current && !dispose) {
+        const THREE = await import("./glass-engine");
+        if (active && visible && media.matches && ref.current && still.current && !dispose) {
           dispose = mount(ref.current, still.current, THREE, orientation);
         }
       } catch {
         // Keep the static render when WebGL or the optional chunk is unavailable.
       }
     };
-    update();
+    let visible = false;
+    let idle: number | undefined;
+    const update = () => {
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      if (!media.matches) {
+        dispose?.();
+        dispose = undefined;
+      } else if (visible && !dispose) {
+        if (typeof window.requestIdleCallback === "function") {
+          idle = window.requestIdleCallback(load, { timeout: 1500 });
+        } else {
+          void load();
+        }
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    });
+    observer.observe(ref.current!);
     media.addEventListener("change", update);
     return () => {
       active = false;
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      observer.disconnect();
       media.removeEventListener("change", update);
       dispose?.();
     };
@@ -227,9 +246,19 @@ export default function GlassMark({ rotation }: { rotation?: Rotation }) {
         filter: "blur(6px)",
       }} />
       <div ref={still} style={{
-        position: "absolute", inset: 0, background: "url(/mark.webp) center / contain no-repeat",
+        position: "absolute", inset: 0,
         transform: rotation ? `perspective(900px) rotateX(${(.5-rotation.y)*66}deg) rotateY(${(rotation.x-.5)*80}deg)` : undefined,
-      }} />
+      }}>
+        <Image
+          src="/mark.webp"
+          alt=""
+          fill
+          unoptimized
+          loading={rotation ? "lazy" : "eager"}
+          fetchPriority={rotation ? "auto" : "high"}
+          style={{ objectFit: "contain" }}
+        />
+      </div>
       <canvas ref={ref} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0 }} />
     </div>
   );

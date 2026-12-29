@@ -146,3 +146,6 @@
 }
 
 .form :global(.contact-verification) { margin-top: 24px; }
+
+.planning { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; font-weight: 600; }
+.planning a:hover { color: #00754c; }

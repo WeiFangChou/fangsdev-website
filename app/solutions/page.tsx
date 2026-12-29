@@ -1,3 +1,4 @@
+import StructuredData from "@/app/components/structured-data";
 import Link from "next/link";
 import { pageMetadata } from "../site";
 import Illustration from "./illustration";
@@ -6,13 +7,14 @@ import styles from "./solutions.module.css";
 
 export const metadata = pageMetadata(
   "/solutions",
-  "Solutions by industry",
+  "Software Solutions by Industry",
   "Explore product ideas and interactive concepts for real estate marketplaces, SaaS analytics and fitness apps.",
 );
 
 export default function Solutions() {
   return (
     <div className="shell">
+      <StructuredData metadata={metadata} label="Solutions" type="CollectionPage" />
       <section className={`page-intro ${styles.intro}`}>
         <div>
           <p className="kicker">By industry</p>

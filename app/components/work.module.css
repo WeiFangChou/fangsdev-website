@@ -5,7 +5,7 @@
   margin-top: clamp(32px, 4vw, 64px);
 }
 
-.gallery article:first-child { grid-column: 1 / -1; }
+.gallery article:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 
 .stage {
   display: grid;
@@ -22,6 +22,17 @@
 
 .lilac { background: linear-gradient(135deg, #f0edff, #c4bbeb); }
 .graphite { background: radial-gradient(ellipse at 30% 0, #5c6357, #262b25 65%, #151715); }
+
+.luma { background: #e9b699; }
+.rally { background: #c9d9ff; }
+.dispatch { background: #bcd9df; }
+.ridge { background: #d0dbaf; }
+
+:is(.luma, .rally, .dispatch, .ridge) > svg {
+  width: 86%;
+  border-radius: 3%;
+  box-shadow: 0 18px 42px -14px #10203052;
+}
 
 .stage > svg {
   display: block;

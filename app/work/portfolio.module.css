@@ -29,6 +29,10 @@ section > .end { margin-top: clamp(48px, 6vw, 100px); }
 }
 .demoHeading { margin-bottom: clamp(24px,3vw,48px); gap: 8px; }
 .demoHeading p { font-size: 16px; font-weight: 550; letter-spacing: -.025em; }
+.luma { background: #e9b699; color: #422516; }
+.rally { background: #c9d9ff; color: #183b86; }
+.dispatch { background: #bcd9df; color: #193949; }
+.ridge { background: #d0dbaf; color: #253e35; }
 .northline { background: linear-gradient(128deg,#e8f1e8,#b9cfc0 63%,#9cb6a5); color: #18392f; }
 .forma { background: linear-gradient(135deg,#f0edff,#c4bbeb); color: #232037; }
 .pulse { background: radial-gradient(ellipse at 70% 30%,#5c6357,#262b25 60%,#151715); color: #fff; }
@@ -176,3 +180,5 @@ section > .end { margin-top: clamp(48px, 6vw, 100px); }
   .list button { padding-inline: 6px; }
   .list strong { font-size: 14px; }
 }
+
+.related { display: flex; flex-wrap: wrap; gap: 14px 28px; }

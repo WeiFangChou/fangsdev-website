@@ -2,16 +2,9 @@
 
 import { useSearchParams } from "next/navigation";
 import { type FormEvent, useRef, useState } from "react";
-import { budgets, inbox, inquiryText, limits, projectTypes, timelines } from "./fields";
+import { projectTypeForService, budgets, inbox, inquiryText, limits, projectTypes, timelines } from "./fields";
 import { useDelivery } from "./use-delivery";
 import styles from "./inquiry.module.css";
-
-const services = new Map([
-  ["web-development", "Website"],
-  ["app-development", "Mobile app"],
-  ["ui-ux-design", "UI/UX design"],
-  ["backend-systems", "Backend systems"],
-]);
 
 const steps = [
   {
@@ -35,7 +28,7 @@ const steps = [
 
 export default function Inquiry() {
   const service = useSearchParams().get("service") ?? "";
-  return <ProjectForm key={service} initialType={services.get(service) ?? ""} />;
+  return <ProjectForm key={service} initialType={projectTypeForService(service)} />;
 }
 
 function ProjectForm({ initialType }: { initialType: string }) {

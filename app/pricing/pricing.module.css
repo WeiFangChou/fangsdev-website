@@ -1,0 +1,68 @@
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6%;
+}
+.intro h1 { font-size: clamp(50px, 6.35vw, 102px); }
+.intro p:nth-of-type(2) { max-width: 26em; }
+.budget {
+  background: var(--ink);
+  color: white;
+  border-radius: clamp(18px, 2vw, 32px);
+  padding: clamp(26px, 3vw, 48px);
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  color: var(--green);
+}
+.budget li {
+  border-top: 1px solid #ffffff36;
+  padding-block: 12px;
+  font-size: clamp(21px, 2.15vw, 34px);
+  letter-spacing: -.045em;
+  font-weight: 550;
+  line-height: 1.25;
+}
+.budget p { margin-top: 12px; color: #c1c8c4; font-size: 15px; line-height: 1.55; }
+.scope { background: var(--soft); }
+.examples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
+  margin-top: clamp(40px, 5vw, 80px);
+}
+.examples article {
+  display: flex;
+  flex-direction: column;
+  padding-top: 24px;
+  border-top: 1px solid #c7cecb;
+}
+.examples h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: clamp(24px, 2.4vw, 38px);
+  font-weight: 600;
+  letter-spacing: -.05em;
+  line-height: 1.15;
+}
+.examples h3 span { color: #00754c; }
+.examples dl { margin-bottom: 28px; }
+.examples dt { margin-block: 24px 6px; font-weight: 700; letter-spacing: -.025em; }
+.examples dd { color: #525856; font-size: clamp(16px, 1.18vw, 19px); line-height: 1.6; }
+.examples a { margin-top: auto; align-self: start; }
+.ongoing h2, .brief h2 { font-size: clamp(30px, 3.35vw, 54px); font-weight: 550; letter-spacing: -.05em; line-height: 1.15; text-wrap: pretty; }
+.ongoing div p, .brief div p { max-width: 30em; }
+.brief { border-top: 1px solid var(--line); }
+
+@media (max-width: 880px) {
+  .intro, .examples { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .intro h1 { font-size: clamp(36px, 10.5vw, 72px); }
+  .budget { padding: clamp(20px, 5.5vw, 40px); }
+  .heading svg { width: 60px; height: auto; }
+  .examples dd { max-width: 54ch; }
+}

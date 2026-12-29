@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Court, Lamp, Routing, TrailMap } from "@/app/work/concept-art";
 import { MapArt, Pulse } from "@/app/work/art";
 import { projects, type Project } from "@/app/work/projects";
 import styles from "./work.module.css";
@@ -101,6 +102,10 @@ const artwork = {
   northline: { image: Northline, theme: styles.sage },
   forma: { image: Forma, theme: styles.lilac },
   pulse: { image: Pulse, theme: styles.graphite },
+  luma: { image: Lamp, theme: styles.luma },
+  rally: { image: Court, theme: styles.rally },
+  dispatch: { image: Routing, theme: styles.dispatch },
+  ridge: { image: TrailMap, theme: styles.ridge },
 };
 
 export function ProjectCard({ project, home = false }: { project: Project; home?: boolean }) {
@@ -132,10 +137,10 @@ export default function Work() {
       <p className="kicker">01 / Work</p>
       <div className={styles.heading}>
         <h2 id="work-title" className="section-title">Selected work</h2>
-        <Link className="text-link" href="/work">View all work <span aria-hidden="true">↗</span></Link>
+        <Link className="text-link" href="/work">View all {projects.length} projects <span aria-hidden="true">↗</span></Link>
       </div>
       <div className={styles.gallery}>
-        {projects.map(project => <ProjectCard key={project.slug} project={project} home />)}
+        {projects.slice(0, 5).map(project => <ProjectCard key={project.slug} project={project} home />)}
       </div>
     </section>
   );

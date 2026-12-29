@@ -1,15 +1,13 @@
 "use client";
 
 import { type ReactNode, useState } from "react";
-import { projects } from "./projects";
 import cards from "@/app/components/work.module.css";
 import styles from "./portfolio.module.css";
 
-const categories = ["All", ...new Set(projects.map(p => p.category))];
-
-export default function Filters({ children }: { children: ReactNode[] }) {
+export default function Filters({ children, labels }: { children: ReactNode[]; labels: string[] }) {
+  const categories = ["All", ...new Set(labels)];
   const [active, setActive] = useState("All");
-  const matches = children.filter((_, i) => active === "All" || projects[i].category === active);
+  const matches = children.filter((_, i) => active === "All" || labels[i] === active);
   return (
     <>
       <div className={styles.choices} role="group" aria-label="Filter projects">

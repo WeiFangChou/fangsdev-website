@@ -7,7 +7,8 @@
 .catalog p, .list p { font-size:clamp(16px,1.28vw,20px); line-height:1.6; color:#54585a; max-width:48ch; margin-top:14px; }
 .statement { font-size:clamp(28px,3vw,48px); font-weight:550; letter-spacing:-.05em; line-height:1.2; text-wrap:pretty; }
 .feature { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4%; }
-.feature h1 { font-size:min(6.4vw,102px); }
+.feature h1 { font-size:min(6.4vw,102px); overflow-wrap: anywhere; }
+.feature .longTitle { font-size: min(5.3vw,85px); }
 .feature .art { aspect-ratio:1.1; }
 .feature .art svg { width:100%; }
 .border { border-top:1px solid var(--line); }
@@ -18,5 +19,20 @@
 @media (max-width:800px) {
   .catalog, .feature { grid-template-columns:1fr; gap:40px; }
   .feature h1 { font-size:clamp(40px,10vw,70px); }
+  .feature .longTitle { font-size:clamp(32px,9.7vw,70px); }
   .feature .art { aspect-ratio:1.45; }
+}
+.guides { display:grid; justify-items:start; gap:16px; }
+.explanation { margin-top:22px; max-width:54ch; font-size:clamp(17px,1.4vw,22px); line-height:1.55; color:#54585a; }
+.specialties { border-top:1px solid var(--line); }
+.catalog + .specialties { border-top:0; border-bottom:1px solid var(--line); }
+.specialties h2 { max-width:8ch; text-wrap:balance; }
+.specialties a { display:grid; grid-template-columns:1fr auto; gap:12px 20px; align-items:baseline; }
+.specialties li + li { margin-top:30px; padding-top:30px; border-top:1px solid var(--line); }
+.specialties h3 { font-size:clamp(23px,2.3vw,37px); line-height:1.16; font-weight:600; letter-spacing:-.05em; }
+.specialties p { max-width:52ch; color:#54585a; font-size:clamp(16px,1.28vw,20px); line-height:1.55; }
+.specialties span { grid-area:1/2; font-size:24px; }
+.specialties a:hover, .specialties a:focus-visible { color:#00754c; }
+@media (max-width:800px) {
+  .specialties h2 { max-width:none; }
 }

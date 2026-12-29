@@ -1,3 +1,4 @@
+import StructuredData from "@/app/components/structured-data";
 import GlassMark from "./components/glass-mark";
 import Work from "./components/work";
 import ContactForm from "./components/contact-form";
@@ -6,7 +7,7 @@ import { services } from "./services/catalog";
 import { pageMetadata } from "./site";
 
 export const metadata = pageMetadata(
-  "/", "Fangs Dev — Web & Mobile App Development",
+  "/", "Fangs Dev — Web & Mobile App Development Studio",
   "Fangs Dev LLC is an independent software studio designing and building websites, web platforms and mobile apps for startups and established teams.",
 );
 
@@ -25,6 +26,7 @@ function Arrow({ down = false }: { down?: boolean }) {
 export default function Home() {
   return (
     <>
+      <StructuredData metadata={metadata} label="Home" />
       <section className="shell hero" aria-labelledby="headline">
         <div className="intro">
           <p className="kicker studio"><i/>Independent software studio</p>

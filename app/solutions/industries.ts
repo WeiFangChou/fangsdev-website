@@ -1,16 +1,18 @@
 import type { Project } from "../work/projects";
-import type { services } from "../services/catalog";
+import type { servicePages } from "../services/catalog";
 
 type Application = {
   title: string;
   approach: string;
   check: string;
-  service: (typeof services)[number]["slug"];
+  service: (typeof servicePages)[number]["slug"];
 };
 
 type Industry = {
   slug: string;
+  updatedAt: string;
   name: string;
+  seoTitle: string;
   summary: string;
   audience: string;
   question: string;
@@ -22,7 +24,9 @@ type Industry = {
 export const industries = [
   {
     slug: "real-estate",
+    updatedAt: "2026-12-29",
     name: "Real estate",
+    seoTitle: "Real Estate Marketplace Development",
     summary: "Help buyers compare homes, save a shortlist and arrange a viewing without losing their place on the map.",
     audience: "Property marketplaces and brokerages",
     question: "How does a search turn into a viewing?",
@@ -31,7 +35,7 @@ export const industries = [
         title: "Map and listing search",
         approach: "Keep filters, map bounds and the selected home in a shareable URL. On a phone, buyers can open a listing and return to the same block with their price range intact.",
         check: "Can a buyer send a search to a partner who opens it on a different device?",
-        service: "web-development",
+        service: "nextjs-development",
       },
       {
         title: "Side-by-side comparisons",
@@ -51,7 +55,9 @@ export const industries = [
   },
   {
     slug: "saas",
+    updatedAt: "2026-12-29",
     name: "SaaS analytics",
+    seoTitle: "SaaS Analytics Dashboard Development",
     summary: "Give teams a way to trace a change in revenue back to the subscriptions, orders and refunds behind it.",
     audience: "Subscription platforms and operations teams",
     question: "What changed in this month’s numbers?",
@@ -60,7 +66,7 @@ export const industries = [
         title: "Consistent reporting",
         approach: "Define when an order counts, how refunds affect totals and which time zone closes the month. Process repeat billing events once and keep the underlying records available for review.",
         check: "Does the same reporting period reconcile with the billing export?",
-        service: "backend-systems",
+        service: "saas-development",
       },
       {
         title: "Metric comparisons",
@@ -80,7 +86,9 @@ export const industries = [
   },
   {
     slug: "fitness",
+    updatedAt: "2026-12-29",
     name: "Fitness",
+    seoTitle: "Fitness App Development",
     summary: "Make it easy to log a session, review daily activity and follow progress across a week.",
     audience: "Fitness studios and activity app teams",
     question: "How do people keep track between sessions?",

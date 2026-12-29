@@ -1,8 +1,9 @@
+import StructuredData from "@/app/components/structured-data";
 import Link from "next/link";
 import { pageMetadata } from "../site";
 import styles from "./studio.module.css";
 
-export const metadata = pageMetadata("/studio", "Studio", "Meet Fangs Dev, an independent software studio. See how we scope a first release, prototype ideas, build together and launch.");
+export const metadata = pageMetadata("/studio", "About Our Software Studio", "Meet Fangs Dev, an independent software studio. See how we scope a first release, prototype ideas, build together and launch.");
 
 const stages = [
   ["Discover", "We start with the person using the product. What are they trying to finish, and where does the current process get in the way? Together we choose one outcome that will make the first release useful.", "A brief, a list of open questions and a first release scope."],
@@ -14,6 +15,7 @@ const stages = [
 export default function Studio() {
   return (
     <>
+      <StructuredData metadata={metadata} label="Studio" type="AboutPage" />
       <section className="page-intro shell">
         <p className="kicker">The studio</p>
         <h1 className="page-title">Inside Fangs Dev<b>.</b></h1>
