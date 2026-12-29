@@ -1,0 +1,88 @@
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 76px) clamp(18px, 2vw, 32px);
+  margin-top: clamp(32px, 4vw, 64px);
+}
+
+.gallery article:first-child { grid-column: 1 / -1; }
+
+.stage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.23;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.6vw, 26px);
+}
+
+.sage {
+  aspect-ratio: 2.1;
+  background: linear-gradient(128deg, #e8f1e8, #b9cfc0 63%, #9cb6a5);
+}
+
+.lilac { background: linear-gradient(135deg, #f0edff, #c4bbeb); }
+.graphite { background: radial-gradient(ellipse at 30% 0, #5c6357, #262b25 65%, #151715); }
+
+.stage > svg {
+  display: block;
+  font-family: inherit;
+  height: auto;
+  letter-spacing: normal;
+  transition: transform 700ms cubic-bezier(.2,.7,.3,1);
+}
+
+.northline, .forma {
+  overflow: hidden;
+  border-radius: 2% / 3%;
+  box-shadow: 0 2px 4px #0001, 0 16px 40px -14px #23213648;
+}
+
+.northline { width: 76%; }
+.forma { width: 87%; }
+.pulse {
+  width: 38%;
+  filter: drop-shadow(0 16px 20px #0006);
+  transform: rotate(8deg);
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: clamp(16px, 1.6vw, 26px);
+}
+
+.caption h3 {
+  color: var(--ink);
+  font-size: clamp(24px, 2.3vw, 38px);
+  letter-spacing: -.05em;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.caption p {
+  margin-top: 6px;
+  color: #5b605c;
+  font-size: clamp(14px, 1.1vw, 17px);
+}
+
+.caption span {
+  font: 500 clamp(10px, .84vw, 13px)/1.3 var(--mono);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  color: #4e534f;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .stage:hover > svg { transform: scale(1.035); }
+  .stage:hover > .pulse { transform: rotate(3deg) scale(1.035); }
+}
+
+@media (max-width: 760px) {
+  .gallery { grid-template-columns: minmax(0, 1fr); }
+  .sage { aspect-ratio: 1.38; }
+  .northline { width: 95%; }
+  .stage { grid-template-columns: minmax(0, 1fr); }
+}
