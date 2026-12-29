@@ -53,7 +53,7 @@
   margin-top: clamp(16px, 1.6vw, 26px);
 }
 
-.caption h3 {
+.caption :is(h2,h3) {
   color: var(--ink);
   font-size: clamp(24px, 2.3vw, 38px);
   letter-spacing: -.05em;
@@ -85,4 +85,43 @@
   .sage { aspect-ratio: 1.38; }
   .northline { width: 95%; }
   .stage { grid-template-columns: minmax(0, 1fr); }
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+}
+.card { display: block; }
+.stage { position: relative; }
+.arrow {
+  position: absolute;
+  right: clamp(10px, 2vw, 28px);
+  bottom: clamp(10px, 2vw, 28px);
+  display: grid;
+  place-items: center;
+  width: 46px;
+  aspect-ratio: 1;
+  background: var(--ink);
+  color: white;
+  border-radius: 50%;
+  font-size: 24px;
+  transition: background .3s, color .3s, transform .3s;
+}
+.card:is(:hover,:focus-visible) .arrow {
+  background: var(--green);
+  color: var(--ink);
+  transform: translate(3px,-3px);
+}
+.gallery article:only-child :is(.lilac,.graphite) { aspect-ratio: 2.1; }
+.gallery article:only-child .forma { width: 53%; }
+.gallery article:only-child .pulse { width: 22%; }
+
+@media (max-width: 760px) {
+  .gallery article:only-child :is(.lilac,.graphite) { aspect-ratio: 1.23; }
+  .gallery article:only-child .forma { width: 87%; }
+  .gallery article:only-child .pulse { width: 38%; }
+  .arrow { width: 32px; font-size: 18px; }
 }

@@ -1,0 +1,40 @@
+export const projects = [
+  {
+    slug: "northline",
+    name: "Northline",
+    description: "Real estate platform",
+    category: "Web",
+    summary: "A property search concept that keeps homes and their neighborhoods in the same view.",
+    question: "How far apart are those two homes?",
+    rationale: "A list makes prices easy to compare, but switching to a map can mean losing your place. In Northline, selecting a listing highlights its price on the map. The surrounding streets stay still so you can keep your bearings.",
+    instruction: "Select a home to locate it on the map.",
+    service: "Web development",
+    serviceSlug: "web-development",
+  },
+  {
+    slug: "forma",
+    name: "Forma",
+    description: "Analytics dashboard",
+    category: "Dashboards",
+    summary: "A reporting concept for comparing customer growth, orders and revenue across six months.",
+    question: "Did more orders mean more revenue?",
+    rationale: "A busy month for orders can still be a quiet month for revenue. Forma keeps the months in fixed positions as you change metrics. Each bar carries its own value, so you can compare April and May without hunting for a tooltip.",
+    instruction: "Choose a metric to redraw the chart.",
+    service: "UI/UX design",
+    serviceSlug: "ui-ux-design",
+  },
+  {
+    slug: "pulse",
+    name: "Pulse",
+    description: "Fitness app",
+    category: "Mobile",
+    summary: "A mobile fitness concept that turns a day of movement into three activity rings.",
+    question: "How does today compare with yesterday?",
+    rationale: "Each ring keeps its position and color as you move between days. The calorie count stays in the center, while the step count sits beside a short timeline. The numbers give the rings context without requiring a second screen.",
+    instruction: "Switch days to compare your activity.",
+    service: "App development",
+    serviceSlug: "app-development",
+  },
+] as const;
+
+export type Project = (typeof projects)[number];

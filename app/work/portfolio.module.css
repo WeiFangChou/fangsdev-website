@@ -1,0 +1,178 @@
+.intro, .end, .demoHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.intro { align-items: end; }
+.intro p:last-child { width: min(100%, 23em); margin: 0 0 .2em; }
+.intro a:hover { text-decoration: underline; }
+.end { border-top: 1px solid var(--line); padding-block: 42px 80px; }
+section > .end { margin-top: clamp(48px, 6vw, 100px); }
+.choices { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.choices button {
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 44px;
+  padding: 11px 20px;
+  background: var(--soft);
+  cursor: pointer;
+}
+.choices button:hover { background: #e7e8e8; }
+.choices button[aria-pressed=true] { background: var(--ink); color: white; }
+.choices p { margin-left: auto; }
+
+.demo {
+  border-radius: clamp(16px,2vw,32px);
+  padding: clamp(20px,3.5vw,56px) 5% clamp(40px,6vw,96px);
+}
+.demoHeading { margin-bottom: clamp(24px,3vw,48px); gap: 8px; }
+.demoHeading p { font-size: 16px; font-weight: 550; letter-spacing: -.025em; }
+.northline { background: linear-gradient(128deg,#e8f1e8,#b9cfc0 63%,#9cb6a5); color: #18392f; }
+.forma { background: linear-gradient(135deg,#f0edff,#c4bbeb); color: #232037; }
+.pulse { background: radial-gradient(ellipse at 70% 30%,#5c6357,#262b25 60%,#151715); color: #fff; }
+.search, .dashboard {
+  max-width: 980px;
+  margin: auto;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 18px 68px -24px #10082c42;
+}
+
+.search { display: grid; grid-template-columns: 38% 1fr; overflow: hidden; }
+.search svg { width: 100%; align-self: center; }
+.list { display: grid; padding: clamp(12px,2vw,32px); gap: 10px; align-content: center; }
+.list p { font-size: clamp(20px,2vw,32px); font-weight: 650; letter-spacing: -.04em; }
+.list button {
+  cursor: pointer;
+  text-align: start;
+  font-size: 15px;
+  font-weight: 550;
+  background: #f3f6f4;
+  padding: clamp(10px,1.3vw,20px);
+  border-radius: 12px;
+}
+.list strong, .list small { display:block; }
+.list strong { font-size: clamp(18px,1.55vw,26px); letter-spacing: -.035em; }
+.list small { margin-top: 4px; }
+.list button:hover { background: #dfebe2; }
+.list button[aria-pressed=true] { background: #18392f; color: white; }
+
+.dashboard { padding: 4%; }
+.metrics, .chart { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2%; }
+.metrics button {
+  background: #f6f6fa;
+  text-align: left;
+  cursor: pointer;
+  padding: clamp(12px,1.6vw,24px);
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: -.02em;
+}
+.metrics strong { display: block; font-size: clamp(24px,2.7vw,40px); letter-spacing: -.055em; }
+.metrics button:hover { background: #eeecff; }
+.metrics button[aria-pressed=true] { color: #4528ad; background: #e9e4ff; box-shadow: inset 0 0 0 1px #8060f8; }
+.chart {
+  --chart-height: 77%;
+  margin-top: 5%;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 0;
+  background: repeating-linear-gradient(to top,#efeff9 0 1px,transparent 1px 20%);
+}
+.chart div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: clamp(260px,24vw,360px);
+  font: 500 14px/1.25 var(--mono);
+}
+.chart i {
+  width: 60%;
+  background: linear-gradient(#a994ff,#6646ed);
+  border-radius: 12px 12px 0 0;
+  transition: height .5s var(--ease);
+}
+
+.activity {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  max-width: 880px;
+  margin: auto;
+  gap: 8%;
+}
+.activity .choices button { background: #ffffff20; }
+.activity .choices button:hover { background: #ffffff38; }
+.activity .choices button[aria-pressed=true] { background: #d4ff57; color: #111; }
+.activity dl { margin-top: 24px; }
+.activity dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #fff3;
+  padding-block: 16px;
+  font-size: clamp(20px,1.75vw,28px);
+  letter-spacing: -.045em;
+}
+.activity dd { font-size: 1.65em; font-weight: 600; color: #d4ff57; }
+.activity dl div:nth-child(2) dd { color: #afa3ff; }
+.activity dl div:last-child dd { color: #ff825c; }
+.device svg { width: min(100%,290px); margin:auto; transform: rotateY(-15deg) rotate(6deg); filter: drop-shadow(8px 18px 24px #0007) drop-shadow(5px 0 #373933); }
+.device { perspective: 900px; }
+.device circle { transition: stroke-dasharray .65s var(--ease); }
+
+.story {
+  padding-block: clamp(48px,7vw,108px);
+  display: grid;
+  grid-template-columns: 45% 45%;
+  justify-content: space-between;
+}
+.story h2 { font-size: clamp(32px,4vw,68px); text-wrap: balance; font-weight: 600; line-height: 1.12; letter-spacing: -.05em; }
+.story p { font-size: clamp(17px,1.5vw,22px); line-height: 1.55; letter-spacing: -.02em; margin-bottom: 20px; color: #45494b; }
+
+@media (max-width: 900px) {
+  .intro, .demoHeading { flex-direction: column; align-items: flex-start; }
+  .demoHeading p { font-size: 15px; }
+  .story { grid-template-columns: 1fr; gap: 24px; }
+  .metrics button { font-size: 13px; }
+  .activity { gap: 4%; }
+  .choices button { font-size: 14px; padding: 10px 15px; }
+}
+
+@media (max-width: 700px) {
+  .choices { gap: 6px; }
+  .choices p { flex-basis: 100%; padding-top: 10px; }
+  .choices button { padding: 12px; font-size: 13px; }
+  .search { grid-template-columns: minmax(0,1fr); }
+  .list { gap: 6px; }
+  .list button { font-size: 13px; padding: 10px; }
+  .list small { margin-top: 0; font-size: 12px; }
+  .list strong { float: right; font-size: 16px; }
+  .forma { padding-inline: 3%; }
+  .dashboard { padding-inline: 3%; }
+  .metrics { grid-template-columns: 1fr; gap: 6px; }
+  .metrics button { display: flex; align-items: center; justify-content: space-between; border-radius: 10px; padding: 10px 14px; }
+  .metrics strong { font-size: 18px; }
+  .chart div { font-size: clamp(10px,2.7vw,13px); height: 230px; }
+  .chart i { border-radius: 6px 6px 0 0; }
+  .activity { grid-template-columns: 1fr; gap: 24px; }
+  .activity .choices { justify-content: center; }
+  .activity .choices button { padding-inline: 20px; }
+  .activity dl { display: flex; justify-content: space-around; }
+  .activity dl div { display: block; text-align: center; font-size: 16px; padding-top: 10px; }
+  .device svg { width: min(70%,218px); }
+}
+@media (max-width: 420px) {
+  .chart div { line-height: 1; height: 225px; }
+  .chart div span:first-child { writing-mode: vertical-rl; transform: rotate(180deg); }
+  .chart { --chart-height: 63%; }
+}
+@media (max-width: 360px) {
+  .choices button { padding-inline: 8px; }
+  .list button { padding-inline: 6px; }
+  .list strong { font-size: 14px; }
+}

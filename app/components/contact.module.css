@@ -185,3 +185,8 @@
     font-size: 13px;
   }
 }
+
+.links, .links nav {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}

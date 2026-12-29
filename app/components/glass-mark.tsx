@@ -1,7 +1,7 @@
 "use client";
 
 import type { Vector2 } from "three";
-import { useEffect, useRef } from "react";
+import { type RefObject, useEffect, useRef } from "react";
 
 // Local-space lighting keeps the studio reflections independent of page assets.
 const vertexShader = `
@@ -80,10 +80,16 @@ const fragmentShader = `
   }
 `;
 
-function mount(canvas: HTMLCanvasElement, THREE: typeof import("three")) {
+type Rotation = { x: number; y: number };
+
+function mount(
+  canvas: HTMLCanvasElement,
+  backdrop: HTMLDivElement,
+  THREE: typeof import("three"),
+  rotation: RefObject<Rotation | undefined>,
+) {
   const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
-  const backdrop = canvas.parentElement;
-  if (!context || !backdrop) return;
+  if (!context) return;
   const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true });
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(23, 1, 0.1, 20);
@@ -129,6 +135,11 @@ function mount(canvas: HTMLCanvasElement, THREE: typeof import("three")) {
     cancelAnimationFrame(frame);
     if (!visible || context.isContextLost()) return;
     const t = (ms - started) * .00072;
+    const manual = rotation.current;
+    if (manual) {
+      targetX = (manual.x - .5) * 4.4;
+      targetY = (manual.y - .5) * 8;
+    }
     x += (targetX - x) * .058;
     y += (targetY - y) * .058;
     mark.rotation.set(-.14 + .036 * Math.sin(t) + y * .114, -.46 + .06 * Math.sin(t * .72) + x * .28, .097);
@@ -136,7 +147,7 @@ function mount(canvas: HTMLCanvasElement, THREE: typeof import("three")) {
     renderer.render(scene, camera);
     if (canvas.style.opacity !== "1") {
       canvas.style.opacity = "1";
-      backdrop.style.backgroundImage = "none";
+      backdrop.style.opacity = "0";
     }
     frame = requestAnimationFrame(draw);
   };
@@ -153,14 +164,14 @@ function mount(canvas: HTMLCanvasElement, THREE: typeof import("three")) {
   });
   const lost = () => {
     canvas.style.opacity = "0";
-    backdrop.style.backgroundImage = "url(/mark.webp)";
+    backdrop.style.opacity = "1";
   };
   const restore = () => draw();
   resize.observe(canvas);
   observer.observe(canvas);
   canvas.addEventListener("webglcontextlost", lost);
   canvas.addEventListener("webglcontextrestored", restore);
-  window.addEventListener("pointermove", pointer);
+  if (!rotation.current) window.addEventListener("pointermove", pointer);
   return () => {
     lost();
     cancelAnimationFrame(frame);
@@ -175,8 +186,13 @@ function mount(canvas: HTMLCanvasElement, THREE: typeof import("three")) {
   };
 }
 
-export default function GlassMark() {
+export default function GlassMark({ rotation }: { rotation?: Rotation }) {
+  const orientation = useRef(rotation);
+  useEffect(() => {
+    orientation.current = rotation;
+  }, [rotation]);
   const ref = useRef<HTMLCanvasElement>(null);
+  const still = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const media = matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
     let dispose: (() => void) | undefined;
@@ -187,7 +203,9 @@ export default function GlassMark() {
       if (!media.matches) return;
       try {
         const THREE = await import("three");
-        if (active && media.matches && ref.current && !dispose) dispose = mount(ref.current, THREE);
+        if (active && media.matches && ref.current && still.current && !dispose) {
+          dispose = mount(ref.current, still.current, THREE, orientation);
+        }
       } catch {
         // Keep the static render when WebGL or the optional chunk is unavailable.
       }
@@ -208,9 +226,11 @@ export default function GlassMark() {
         background: "radial-gradient(ellipse, #00885335, #00c67f17 43%, transparent 71%)",
         filter: "blur(6px)",
       }} />
-      <div style={{ position: "absolute", inset: 0, background: "url(/mark.webp) center / contain no-repeat" }}>
-        <canvas ref={ref} style={{ display: "block", width: "100%", height: "100%", opacity: 0 }} />
-      </div>
+      <div ref={still} style={{
+        position: "absolute", inset: 0, background: "url(/mark.webp) center / contain no-repeat",
+        transform: rotation ? `perspective(900px) rotateX(${(.5-rotation.y)*66}deg) rotateY(${(rotation.x-.5)*80}deg)` : undefined,
+      }} />
+      <canvas ref={ref} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0 }} />
     </div>
   );
 }

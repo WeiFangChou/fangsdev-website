@@ -1,0 +1,103 @@
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px 3vw;
+  margin-bottom: clamp(70px, 10vw, 160px);
+}
+
+.study:first-child { grid-column: 1 / -1; }
+.study { border-top: 1px solid var(--line); }
+.bar, .panel, .bar button, .panel label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bar { padding-block: 10px; }
+.bar button {
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  gap: 9px;
+}
+.bar button span { font-size: 24px; font-weight: 400; }
+.bar button:hover { color: #00754c; }
+
+.stage {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  border-radius: clamp(14px, 1.6vw, 26px);
+  aspect-ratio: 5 / 4;
+  touch-action: pan-y pinch-zoom;
+  cursor: crosshair;
+  user-select: none;
+}
+
+.stage canvas, .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.particles { background: #0d1415; }
+.study:first-child > .stage { aspect-ratio: 2.65; }
+.logo {
+  background: radial-gradient(#cad1cc 1px, transparent 1px) 50% 50% / 22px 22px, #f3f5f4;
+  perspective: 900px;
+  container-type: size;
+  cursor: grab;
+}
+.logo:active { cursor: grabbing; }
+.mark {
+  position: relative;
+  width: min(92cqw, 98cqh);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.lens { cursor: move; }
+.shadow { fill: #9c3705; filter: drop-shadow(8px 12px 14px #66280077); }
+.panel { margin-top: 22px; flex-wrap: wrap; }
+.panel h2 {
+  font-size: clamp(26px, 2.4vw, 38px);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: 1.15;
+}
+.panel p { font-size: 15px; color: #54585a; margin-top: 8px; }
+.panel label { font: 500 12px var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.panel input[type="range"] { width: clamp(115px, 12vw, 170px); height: 44px; accent-color: #008856; cursor: pointer; }
+
+.panel input[type="checkbox"] { width: 20px; height: 20px; accent-color: #008856; }
+.modal[open] {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0 4vw 28px;
+  display: grid;
+  grid-template-rows: auto minmax(200px, 1fr) auto;
+  background: white;
+}
+.modal .stage {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  touch-action: pinch-zoom;
+  min-height: 0;
+}
+.modal .lens {
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 5 / 4;
+  max-height: 73.6vw;
+  place-self: center;
+}
+.modal::backdrop { background: white; }
+:global(html):has(.modal[open]) { overflow: hidden; }
+
+@media (max-width: 800px) {
+  .gallery { grid-template-columns: minmax(0, 1fr); gap: 42px; }
+  .study:first-child > .stage { aspect-ratio: 1.25; }
+  .panel { margin-top: 16px; }
+  .panel label:last-child { flex: 1 1 100%; }
+  .panel input[type="range"] { width: 70%; }
+}

@@ -1,0 +1,58 @@
+export const services = [
+  {
+    slug: "web-development",
+    name: "Web development",
+    description: "We build marketing sites, online stores and web platforms. We plan how visitors find your content and how your team will keep it current.",
+    question: "Can a visitor find the right listing on a phone?",
+    example: "In Northline, selecting a listing highlights its price on the map. On a small screen, the map and list need to share the same selection as people switch between them.",
+    work: "Northline",
+    deliverables: [
+      ["Site structure", "A page map and navigation model based on what visitors come to do, including the routes they can share and return to."],
+      ["Responsive pages", "Reusable layouts for phones, tablets and desktops. We check keyboard navigation, image loading and the states visitors see when a search comes up empty."],
+      ["Publishing workflow", "A deployment setup and a walkthrough of how to update pages, preview changes and verify the release."],
+    ],
+    start: "Share your existing URL or a quick outline of the pages you need. Tell us who will update the content and what visitors should do first.",
+  },
+  {
+    slug: "app-development",
+    name: "App development",
+    description: "We design and develop iOS and Android apps, from the first onboarding screen to store submission and updates.",
+    question: "What can someone learn in a five-second glance?",
+    example: "Pulse puts the daily activity summary on the first screen. A single metric leads, with progress and a short history nearby for people who want a closer look.",
+    work: "Pulse",
+    deliverables: [
+      ["Platform plan", "A choice of native or cross-platform development based on device features, offline needs and how often you expect to ship."],
+      ["Test builds", "Installable builds for your team to try. We cover the core flow and what happens when a user loses connectivity or declines a permission."],
+      ["Store handoff", "Release builds, submission materials and a checklist for your App Store or Google Play account. You keep control of the listing."],
+    ],
+    start: "Tell us which devices your customers use, the task they should complete on the go and whether there is an existing service to connect to.",
+  },
+  {
+    slug: "ui-ux-design",
+    name: "UI/UX design",
+    description: "We map the tasks people need to finish, test interactive prototypes and turn the patterns that work into a reusable design system.",
+    question: "Which number deserves attention first?",
+    example: "Forma places the headline figures above a single chart. Keeping the chart in place while the metric changes makes it easier to compare the shape of a trend.",
+    work: "Forma",
+    deliverables: [
+      ["Flow map", "A step-by-step view of a key task, including where people enter, which decisions they make and how they recover from mistakes."],
+      ["Clickable prototype", "A realistic version of the core flow for review with the people who will use it. We revise the design around what the test reveals."],
+      ["Interface library", "Responsive screens, reusable components, interaction notes and states for loading, errors and empty data."],
+    ],
+    start: "Send a screen or sketch and describe the point where people get stuck. If you are starting from scratch, a short description of the task is enough.",
+  },
+  {
+    slug: "backend-systems",
+    name: "Backend systems",
+    description: "We build APIs, databases and integrations that connect your product to the tools your team already uses.",
+    question: "When is a sale counted?",
+    example: "A dashboard like Forma needs a consistent definition of revenue. We would agree on how to handle refunds, repeated events and time zones before writing the reporting query.",
+    work: "Forma",
+    deliverables: [
+      ["Data model", "A map of the records the product needs, who can read or change them and which system owns each field."],
+      ["APIs and integrations", "Documented endpoints, example requests and automated checks for normal use, invalid input and repeated events."],
+      ["Operations guide", "Deployment instructions, monitoring checks and recovery steps so your team knows where to look when an integration stops working."],
+    ],
+    start: "List the services that need to exchange data and describe one complete transaction. A sample with fictional values is enough. Keep credentials and customer records private.",
+  },
+] as const;

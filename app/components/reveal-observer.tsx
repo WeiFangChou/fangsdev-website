@@ -4,27 +4,6 @@ import { useEffect } from "react";
 
 export default function RevealObserver() {
   useEffect(() => {
-    const menu = document.querySelector<HTMLDetailsElement>(".mobile-nav");
-    const header = document.querySelector("header.site-header");
-    function updateHeader() {
-      header?.classList.toggle("compact", window.scrollY > 30);
-    }
-    function dismiss(event: Event) {
-      if (menu?.open && event.target instanceof Element && !event.target.closest(".mobile-nav summary")) {
-        menu.open = false;
-      }
-    }
-    function escape(event: KeyboardEvent) {
-      if (event.key === "Escape" && menu?.open) {
-        menu.open = false;
-        menu.querySelector("summary")?.focus();
-      }
-    }
-    updateHeader();
-    window.addEventListener("scroll", updateHeader, { passive: true });
-    document.addEventListener("click", dismiss);
-    document.addEventListener("keydown", escape);
-
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     let disposed = false;
     let revert: (() => void) | undefined;
@@ -49,9 +28,6 @@ export default function RevealObserver() {
     return () => {
       disposed = true;
       revert?.();
-      window.removeEventListener("scroll", updateHeader);
-      document.removeEventListener("click", dismiss);
-      document.removeEventListener("keydown", escape);
     };
   }, []);
   return null;
